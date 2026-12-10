@@ -1,29 +1,26 @@
-# KeyNova Keyboard
+# KeyNova Keyboard — React Native
+React Native Android setup/customization app with a native Android InputMethodService for the actual keyboard.
 
-A native Android keyboard starter project built with Kotlin.
-
-## Features currently implemented
-- Android Input Method Service (IME)
-- Soft neumorphism-inspired keyboard keys
-- Emoji quick insert
-- Normal / bold key-label toggle
-- Clipboard panel with recent clipboard items exposed by Android
-- Voice-recognition intent handoff to an installed speech app
-- More menu and number/symbol layout toggle
-- English keyboard layout and Hindi IME subtype declaration
+## Features
+- Soft 3D / neumorphism-inspired customization screen and live keyboard preview
+- Android enable/select keyboard setup
+- English and basic direct-Devanagari Hindi layout
+- Emoji, font style, voice typing, clipboard and More menu
+- Local preferences; typed text is not uploaded
 
 ## Build
-Open this repository in Android Studio and let Gradle sync. Build the APK with:
-`./gradlew assembleDebug`
+GitHub Actions builds a debug APK on pushes to `react-native-rebuild` or manual dispatch. Download the `KeyNova-ReactNative-debug-apk` artifact from Actions.
 
-If the Gradle wrapper is not present, use Android Studio's Gradle sync/build or generate a wrapper with a locally installed Gradle.
-
-## Enable
-Install the APK, open KeyNova Keyboard, tap **Enable KeyNova**, enable it in Android input settings, then tap **Choose KeyNova Keyboard**.
+Local prerequisites: Node 20, JDK 17, Android SDK and Gradle 8.10.2.
+```sh
+npm install
+gradle -p android assembleDebug
+```
 
 ## Notes
-This is an initial functional starter, not a finished Play Store release. Hindi transliteration, a full font picker, theme editor, voice-result insertion, and automated tests still need implementation. Android may restrict clipboard history access depending on OS version and foreground state.
-
-
-## Android APK build
-A GitHub Actions workflow builds the debug APK on pushes to the default branch and uploads it as the `KeyNova-debug-apk` artifact. You can also start it manually from the Actions tab using **Build KeyNova Debug APK**.
+- Android requires users to enable and select third-party keyboards manually.
+- Hindi is a basic direct Devanagari layout, not phonetic transliteration.
+- Voice recognition depends on the phone's speech service.
+- Clipboard shows current Android clipboard content, not persistent history.
+- Font styling affects keyboard labels, not text typed in other apps.
+- Release signing is not configured; workflow creates a debug APK.
